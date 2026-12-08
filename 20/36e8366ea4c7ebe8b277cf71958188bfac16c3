@@ -1,0 +1,21 @@
+composer.json
+  s_0b72fe96da5da2::t_31f0c4d682022b 24
+src/QaseExtension.php
+  s_0b72fe96da5da2::t_9fa8c01585b750 19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2036e8366ea4c7ebe8b277cf71958188bfac16c3",
+  "prompts": {},
+  "sessions": {
+    "s_0b72fe96da5da2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d01c0c8c-29d9-4aae-a4ce-d61168f4b1f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
