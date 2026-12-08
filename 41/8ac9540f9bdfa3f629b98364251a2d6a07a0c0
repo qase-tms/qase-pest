@@ -1,0 +1,14 @@
+composer.json
+  h_6d2c9777a42fa4 43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "418ac9540f9bdfa3f629b98364251a2d6a07a0c0",
+  "prompts": {},
+  "humans": {
+    "h_6d2c9777a42fa4": {
+      "author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
