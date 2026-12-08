@@ -1,0 +1,53 @@
+.github/workflows/tests.yml
+  s_0b72fe96da5da2::t_603aac450d35c7 18-24,54-55
+README.md
+  s_0b72fe96da5da2::t_bff86cdaec1524 115-116,129,257-258,264-269,273-274
+composer.json
+  s_0b72fe96da5da2::t_11b6f46afc6c64 23,27
+composer.lock
+  s_0b72fe96da5da2::t_44d6d2f0ade8e8 7
+docs/usage.md
+  s_0b72fe96da5da2::t_cc20d8762dd44b 3,7,23,25-27,29-37,381-382
+example/tests/Feature/BeforeAllErrorTest.php
+  s_0b72fe96da5da2::t_bdf337fb7a9d36 1-15
+example/tests/Feature/BeforeAllSkippedTest.php
+  s_0b72fe96da5da2::t_250903ff89a611 1-13
+example/tests/Feature/BeforeEachFailureTest.php
+  s_0b72fe96da5da2::t_98f97a6fdc36cf 1-9
+expected/pest-examples.yaml
+  s_0b72fe96da5da2::t_f293eff70ef350 4-5,8,802-841
+src/Events/BeforeFirstTestMethodErroredSubscriber.php
+  s_0b72fe96da5da2::t_8c92152d884533 1-30
+src/Events/BeforeFirstTestMethodFailedSubscriber.php
+  s_0b72fe96da5da2::t_6418d5e833c133 1-29
+src/Events/TestSuiteFinishedSubscriber.php
+  s_0b72fe96da5da2::t_c4a7a14e9a7a1a 1-25
+src/Events/TestSuiteSkippedSubscriber.php
+  s_0b72fe96da5da2::t_5f71ea6ea91f45 1-21
+src/Events/TestSuiteStartedSubscriber.php
+  s_0b72fe96da5da2::t_ebf219cfa3f729 1-25
+src/QaseExtension.php
+  s_0b72fe96da5da2::t_db8b21587d19a0 20-23,30-35,37,41,43-44,46-53
+src/QaseReporter.php
+  s_0b72fe96da5da2::t_160009ede1ff9b 7,24-28,51-54,56-64,69-81,210,228-236,238-249,251-307,323,357-360
+tests/Unit/LifecycleFixture.php
+  s_0b72fe96da5da2::t_beb8b5f4852cc3 1-18
+tests/Unit/ReporterLifecycleTest.php
+  s_0b72fe96da5da2::t_36ba6bea9912dd 1-116
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b1f80fabd1e04936a6bd69b3ca24cc6515fa18d2",
+  "prompts": {},
+  "sessions": {
+    "s_0b72fe96da5da2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "d01c0c8c-29d9-4aae-a4ce-d61168f4b1f9",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Dmitrii Gridnev <dgridnev@qase.io>"
+    }
+  }
+}
