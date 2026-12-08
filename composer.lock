@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "20e383681e5a1ea7276bf7ff61c48f6f",
+    "content-hash": "c2f4ec9619d44434f1a5791ab014a224",
     "packages": [
         {
             "name": "brick/math",
@@ -1246,16 +1246,16 @@
         },
         {
             "name": "qase/php-commons",
-            "version": "2.1.18",
+            "version": "2.1.24",
             "source": {
                 "type": "git",
                 "url": "https://github.com/qase-tms/qase-php-commons.git",
-                "reference": "ca0459b6b97a7810a7aa1db15297f864827556d0"
+                "reference": "fdb6bafa14148012fd79b963a190d9ae8ccae516"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/qase-tms/qase-php-commons/zipball/ca0459b6b97a7810a7aa1db15297f864827556d0",
-                "reference": "ca0459b6b97a7810a7aa1db15297f864827556d0",
+                "url": "https://api.github.com/repos/qase-tms/qase-php-commons/zipball/fdb6bafa14148012fd79b963a190d9ae8ccae516",
+                "reference": "fdb6bafa14148012fd79b963a190d9ae8ccae516",
                 "shasum": ""
             },
             "require": {
@@ -1295,9 +1295,9 @@
             ],
             "support": {
                 "issues": "https://github.com/qase-tms/qase-php-commons/issues",
-                "source": "https://github.com/qase-tms/qase-php-commons/tree/v2.1.18"
+                "source": "https://github.com/qase-tms/qase-php-commons/tree/v2.1.24"
             },
-            "time": "2026-04-09T08:02:34+00:00"
+            "time": "2026-12-08T09:49:13+00:00"
         },
         {
             "name": "qase/qase-api-client",

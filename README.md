@@ -112,7 +112,8 @@ it('logs in successfully', function () {
 | `title(string $title)` | Set custom test title |
 | `suite(string ...$suites)` | Set suite hierarchy |
 | `field(string $name, string $value)` | Set custom field |
-| `parameter(string $name, string $value)` | Set test parameter |
+| `tag(string ...$tags)` | Add tags |
+| `parameter(string $name, mixed $value)` | Set test parameter |
 | `comment(string $message)` | Add comment |
 | `attach(mixed $input)` | Add attachment |
 | `step(string $action, ?callable $callback, ?string $expectedResult)` | Add test step |
@@ -125,6 +126,7 @@ it('logs in successfully', function () {
 | `Qase::title(string $title)` | Set custom test title |
 | `Qase::suite(string ...$suites)` | Set suite hierarchy |
 | `Qase::field(string $name, string $value)` | Set custom field |
+| `Qase::tag(string ...$tags)` | Add tags |
 | `Qase::parameter(string $name, string $value)` | Set test parameter |
 | `Qase::comment(string $message)` | Add comment |
 | `Qase::attach(mixed $input)` | Add attachment |
@@ -252,18 +254,24 @@ it('test with custom suite', function () {
 ## Running Tests
 
 ```bash
-# With local report
-./vendor/bin/pest
+# With local report (written to ./build/qase-report)
+QASE_MODE=report ./vendor/bin/pest
 
 # With Qase TMS integration
 QASE_MODE=testops ./vendor/bin/pest
 ```
 
+## Tests that do not run
+
+When `beforeAll()` throws or marks the file skipped, Pest 2 and 3 run none of the file's tests. The reporter still
+sends them: as `invalid` or `failed` with the message `beforeAll() failed: <error>`, or as `skipped` with the skip
+message. Pest 4 and later stop the whole run instead; the results collected before that point are still sent.
+
 ## Requirements
 
 - PHP 8.2+
-- Pest 2.0+ or 3.0+
-- PHPUnit 10, 11, or 12
+- Pest 2, 3, 4 or 5. The reporter does not install Pest itself.
+- PHPUnit 10, 11, 12 or 13
 
 ## License
 

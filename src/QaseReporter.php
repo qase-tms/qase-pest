@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Qase\PestReporter;
 
+use PHPUnit\Event\Code\TestCollection;
 use PHPUnit\Event\Code\TestMethod;
 use Qase\PhpCommons\Interfaces\ReporterInterface;
 use Qase\PhpCommons\Models\Attachment;
@@ -20,6 +21,11 @@ class QaseReporter implements QaseReporterInterface
     private ReporterInterface $reporter;
     private ?string $currentKey = null;
     private array $stepStack = [];
+    private array $reportedKeys = [];
+    private bool $runStarted = false;
+    private bool $runCompleted = false;
+    /** @var array<string, list<TestMethod>> */
+    private array $classTests = [];
 
     private function __construct(AttributeParserInterface $attributeParser, ReporterInterface $reporter)
     {
@@ -42,11 +48,37 @@ class QaseReporter implements QaseReporterInterface
 
     public function startTestRun(): void
     {
+        if ($this->runStarted) {
+            return;
+        }
+
         $this->reporter->startRun();
+        $this->runStarted = true;
+
+        // Pest 5 aborts the whole process when a beforeAll() throws; without this
+        // every result collected so far would be lost with it
+        register_shutdown_function(function (): void {
+            if (!$this->runCompleted) {
+                $this->completeTestRun();
+            }
+        });
     }
 
     public function completeTestRun(): void
     {
+        if ($this->runCompleted) {
+            return;
+        }
+
+        $this->runCompleted = true;
+
+        // A test that errors before it is prepared gets no Finished event
+        foreach (array_keys($this->testResults) as $key) {
+            if (!isset($this->reportedKeys[$key])) {
+                $this->report($key);
+            }
+        }
+
         $this->reporter->completeRun();
     }
 
@@ -172,16 +204,10 @@ class QaseReporter implements QaseReporterInterface
 
         if (!isset($this->testResults[$key])) {
             $this->startTest($test);
-            $this->testResults[$key]->execution->setStatus($status);
-            $this->testResults[$key]->execution->finish();
-
-            $this->handleMessage($key, $message);
-            $this->reporter->addResult($this->testResults[$key]);
-
-            return;
         }
 
         $this->testResults[$key]->execution->setStatus($status);
+        $this->testResults[$key]->execution->finish();
         $this->handleMessage($key, $message);
 
         if ($stackTrace) {
@@ -199,8 +225,86 @@ class QaseReporter implements QaseReporterInterface
     public function completeTest(TestMethod $test): void
     {
         $key = $this->getTestKey($test);
-        $this->testResults[$key]->execution->finish();
 
+        if (!isset($this->testResults[$key])) {
+            $this->startTest($test);
+        }
+
+        if (isset($this->reportedKeys[$key])) {
+            return;
+        }
+
+        $this->testResults[$key]->execution->finish();
+        $this->report($key);
+    }
+
+    public function registerTestClass(string $className, TestCollection $tests): void
+    {
+        $this->classTests[$className] = $this->testMethodsOf($tests);
+    }
+
+    public function forgetTestClass(string $className): void
+    {
+        unset($this->classTests[$className]);
+    }
+
+    /**
+     * PHPUnit runs none of the file's tests once beforeAll() breaks,
+     * so without this the whole file would be missing from the report.
+     */
+    public function failTestClass(string $className, string $hookName, string $status, string $message, string $stackTrace): void
+    {
+        $this->reportUnrunTests(
+            $this->classTests[$className] ?? [],
+            $status,
+            // Pest runs beforeAll() closures from the generated setUpBeforeClass()
+            sprintf('%s() failed: %s', $hookName === 'setUpBeforeClass' ? 'beforeAll' : $hookName, $message),
+            $stackTrace,
+        );
+
+        $this->forgetTestClass($className);
+    }
+
+    public function skipTests(TestCollection $tests, string $message): void
+    {
+        $this->reportUnrunTests($this->testMethodsOf($tests), 'skipped', $message, null);
+    }
+
+    /**
+     * @param list<TestMethod> $tests
+     */
+    private function reportUnrunTests(array $tests, string $status, string $message, ?string $stackTrace): void
+    {
+        foreach ($tests as $test) {
+            if (isset($this->reportedKeys[$this->getTestKey($test)])) {
+                continue;
+            }
+
+            $this->updateStatus($test, $status, $message, $stackTrace);
+            $this->completeTest($test);
+        }
+
+        $this->currentKey = null;
+    }
+
+    /**
+     * @return list<TestMethod>
+     */
+    private function testMethodsOf(TestCollection $tests): array
+    {
+        $methods = [];
+
+        foreach ($tests as $test) {
+            if ($test instanceof TestMethod) {
+                $methods[] = $test;
+            }
+        }
+
+        return $methods;
+    }
+
+    private function report(string $key): void
+    {
         // Regenerate signature to include testOpsIds and suites set via fluent API
         $result = $this->testResults[$key];
         $suites = [];
@@ -216,6 +320,7 @@ class QaseReporter implements QaseReporterInterface
         );
 
         $this->reporter->addResult($result);
+        $this->reportedKeys[$key] = true;
     }
 
     private function getTestKey(TestMethod $test): string
@@ -249,7 +354,10 @@ class QaseReporter implements QaseReporterInterface
 
     private function getThread(): string
     {
-        return $_ENV['TEST_TOKEN'] ?? "default";
+        // $_ENV is empty unless variables_order contains E, so paratest's TEST_TOKEN was missed
+        $token = getenv('TEST_TOKEN');
+
+        return $token !== false && $token !== '' ? $token : 'default';
     }
 
     // =====================================================
