@@ -15,6 +15,13 @@ jobs:
       matrix:
         php: ['8.2', '8.3', '8.4']
         pest: ['^2.0', '^3.0']
+        include:
+          - php: '8.3'
+            pest: '^4.0'
+          - php: '8.4'
+            pest: '^4.0'
+          - php: '8.4'
+            pest: '^5.0'
 
     name: PHP ${{ matrix.php }} - Pest ${{ matrix.pest }}
 
@@ -44,6 +51,8 @@ jobs:
 
       - name: Install main package dependencies
         run: |
+          # composer.json pins the platform to PHP 8.2, which Pest 4 and 5 do not support
+          composer config platform.php "$(php -r 'echo PHP_VERSION;')"
           composer require pestphp/pest:${{ matrix.pest }} --dev --no-update
           composer update --prefer-dist --no-progress
 

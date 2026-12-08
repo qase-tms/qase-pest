@@ -1,11 +1,11 @@
 run:
   stats:
     passed: 51
-    failed: 1
-    skipped: 1
+    failed: 2
+    skipped: 2
     broken: 0
     muted: 0
-    total: 53
+    total: 57
 results:
 - title: calculates factorial
   signature: 602::p::tests::feature::dataprovidertest::{"param0":"7"}::{"param1":"5040"}
@@ -799,3 +799,43 @@ results:
       - title: Tests
       - title: Feature
       - title: QaseIdTest
+- title: reads the first fixture
+  signature: p::tests::feature::beforeallerrortest
+  status: invalid
+  relations:
+    suite:
+      data:
+      - title: P
+      - title: Tests
+      - title: Feature
+      - title: BeforeAllErrorTest
+- title: reads the second fixture
+  signature: p::tests::feature::beforeallerrortest
+  status: invalid
+  relations:
+    suite:
+      data:
+      - title: P
+      - title: Tests
+      - title: Feature
+      - title: BeforeAllErrorTest
+- title: runs only behind the feature flag
+  signature: p::tests::feature::beforeallskippedtest
+  status: skipped
+  relations:
+    suite:
+      data:
+      - title: P
+      - title: Tests
+      - title: Feature
+      - title: BeforeAllSkippedTest
+- title: needs a working precondition
+  signature: p::tests::feature::beforeeachfailuretest
+  status: failed
+  relations:
+    suite:
+      data:
+      - title: P
+      - title: Tests
+      - title: Feature
+      - title: BeforeEachFailureTest

@@ -1,17 +1,10 @@
 # Qase Pest Reporter - Usage Guide
 
-This guide covers all available annotations, fluent API methods, and static facade for using the Qase Pest Reporter.
+This guide covers the fluent API and the static facade for using the Qase Pest Reporter.
 
 ## Table of Contents
 
-- [Annotations](#annotations)
-  - [QaseId](#qaseid)
-  - [QaseIds](#qaseids)
-  - [Title](#title)
-  - [Suite](#suite)
-  - [Field](#field)
-  - [Tags](#tags)
-  - [Parameter](#parameter)
+- [Attributes](#attributes)
 - [Fluent API](#fluent-api)
   - [qase()->caseId()](#qase-caseid)
   - [qase()->title()](#qase-title)
@@ -27,136 +20,21 @@ This guide covers all available annotations, fluent API methods, and static faca
 - [Configuration](#configuration)
 - [Running Tests](#running-tests)
 
-## Annotations
+## Attributes
 
-Annotations use PHP 8 attributes and are applied directly to test methods or classes.
+Pest tests are closures, so the attribute classes in `Qase\PestReporter\Attributes` cannot be applied to them: an
+attribute placed before `it()` or `test()` is a PHP syntax error, and an attribute on the closure is not read. Use the
+fluent API or the static facade instead:
 
-### QaseId
-
-Links a test to a specific Qase test case by ID.
-
-**Target:** Method only
-**Repeatable:** No
-
-```php
-#[QaseId(123)]
-it('logs in successfully', function () {
-    expect(true)->toBeTrue();
-});
-```
-
-### QaseIds
-
-Links a test to multiple Qase test cases by IDs.
-
-**Target:** Method only
-**Repeatable:** No
-
-```php
-#[QaseIds([1, 2, 3])]
-it('covers multiple scenarios', function () {
-    expect(true)->toBeTrue();
-});
-```
-
-**Note:** All IDs must be integers. Non-integer values will cause an exception.
-
-### Title
-
-Sets a custom title for the test case in Qase.
-
-**Target:** Method only
-**Repeatable:** No
-
-```php
-#[Title('User Login with Valid Credentials')]
-it('logs in successfully', function () {
-    expect(true)->toBeTrue();
-});
-```
-
-### Suite
-
-Assigns the test to one or more test suites in Qase.
-
-**Target:** Method and Class
-**Repeatable:** Yes
-
-```php
-// Single suite
-#[Suite('Authentication')]
-it('logs in successfully', function () {
-    expect(true)->toBeTrue();
-});
-
-// Multiple suites (hierarchical)
-#[
-    Suite('Authentication'),
-    Suite('Login')
-]
-it('logs in successfully', function () {
-    expect(true)->toBeTrue();
-});
-```
-
-### Field
-
-Adds custom fields to the test case in Qase.
-
-**Target:** Method and Class
-**Repeatable:** Yes
-
-```php
-#[
-    Field('description', 'Tests user login functionality'),
-    Field('severity', 'high'),
-    Field('priority', 'P1')
-]
-it('logs in successfully', function () {
-    expect(true)->toBeTrue();
-});
-```
-
-### Tags
-
-Adds tags to the test case in Qase. Tags from class-level and method-level attributes are merged (accumulated).
-
-**Target:** Method and Class
-**Repeatable:** Yes
-
-```php
-// Single tag set
-#[Tags('smoke', 'regression')]
-it('logs in successfully', function () {
-    expect(true)->toBeTrue();
-});
-
-// Multiple tag attributes (all tags are merged)
-#[
-    Tags('smoke'),
-    Tags('regression', 'critical')
-]
-it('logs in successfully', function () {
-    expect(true)->toBeTrue();
-});
-```
-
-### Parameter
-
-Adds parameters to the test case in Qase.
-
-**Target:** Method only
-**Repeatable:** Yes
-
-```php
-#[
-    Parameter('browser', 'chrome'),
-    Parameter('environment', 'staging')
-]
-it('logs in successfully', function () {
-    expect(true)->toBeTrue();
-});
-```
+| Instead of | Use |
+|---|---|
+| `#[QaseId(123)]` | `qase()->caseId(123)` |
+| `#[QaseIds([1, 2])]` | `qase()->caseId(1, 2)` |
+| `#[Title('...')]` | `qase()->title('...')` |
+| `#[Suite('...')]` | `qase()->suite('...')` or `describe()` blocks |
+| `#[Field('name', 'value')]` | `qase()->field('name', 'value')` |
+| `#[Tags('smoke')]` | `qase()->tag('smoke')` |
+| `#[Parameter('name', 'value')]` | `qase()->parameter('name', 'value')` |
 
 ## Fluent API
 
@@ -406,28 +284,6 @@ it('logs in successfully', function () {
 });
 ```
 
-### Combining Annotations with Fluent API
-
-```php
-use function Qase\PestReporter\qase;
-use Qase\PestReporter\Attributes\QaseId;
-use Qase\PestReporter\Attributes\Tags;
-use Qase\PestReporter\Attributes\Suite;
-
-#[
-    QaseId(123),
-    Suite('Authentication'),
-    Tags('smoke', 'regression')
-]
-it('logs in successfully', function () {
-    qase()
-        ->comment('Testing login')
-        ->step('Submit form', function () {
-            expect(true)->toBeTrue();
-        });
-});
-```
-
 ### Data Providers
 
 The reporter automatically extracts parameters from Pest's data providers:
@@ -522,8 +378,8 @@ QASE_TESTOPS_PROJECT=PROJECT_CODE
 ## Running Tests
 
 ```bash
-# Run with local report
-./vendor/bin/pest
+# Run with local report (written to ./build/qase-report)
+QASE_MODE=report ./vendor/bin/pest
 
 # Run with Qase TMS integration
 QASE_MODE=testops ./vendor/bin/pest
