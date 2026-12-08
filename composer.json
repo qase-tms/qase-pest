@@ -21,7 +21,7 @@
   "require": {
     "php": "^8.2",
     "phpunit/phpunit": "^10 || ^11 || ^12 || ^13",
-    "qase/php-commons": "^2.1.18"
+    "qase/php-commons": "^2.1.24"
   },
   "require-dev": {
     "pestphp/pest": "^2.0 || ^3.0 || ^4.0 || ^5.0"
