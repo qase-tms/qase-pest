@@ -2468,16 +2468,16 @@
         },
         {
             "name": "qase/pest-reporter",
-            "version": "1.0.4",
+            "version": "1.1.0",
             "dist": {
                 "type": "path",
                 "url": "..",
-                "reference": "2036e8366ea4c7ebe8b277cf71958188bfac16c3"
+                "reference": "ee14be46d33d1e65a3935e8221237592a2adc903"
             },
             "require": {
                 "php": "^8.2",
                 "phpunit/phpunit": "^10 || ^11 || ^12 || ^13",
-                "qase/php-commons": "^2.1.24"
+                "qase/php-commons": "^2.2.0"
             },
             "require-dev": {
                 "pestphp/pest": "^2.0 || ^3.0 || ^4.0 || ^5.0"
@@ -2527,16 +2527,16 @@
         },
         {
             "name": "qase/php-commons",
-            "version": "2.1.24",
+            "version": "2.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/qase-tms/qase-php-commons.git",
-                "reference": "fdb6bafa14148012fd79b963a190d9ae8ccae516"
+                "reference": "1c458a5bab42e31fbe3cff3998b60092d652d473"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/qase-tms/qase-php-commons/zipball/fdb6bafa14148012fd79b963a190d9ae8ccae516",
-                "reference": "fdb6bafa14148012fd79b963a190d9ae8ccae516",
+                "url": "https://api.github.com/repos/qase-tms/qase-php-commons/zipball/1c458a5bab42e31fbe3cff3998b60092d652d473",
+                "reference": "1c458a5bab42e31fbe3cff3998b60092d652d473",
                 "shasum": ""
             },
             "require": {
@@ -2576,9 +2576,9 @@
             ],
             "support": {
                 "issues": "https://github.com/qase-tms/qase-php-commons/issues",
-                "source": "https://github.com/qase-tms/qase-php-commons/tree/v2.1.24"
+                "source": "https://github.com/qase-tms/qase-php-commons/tree/v2.2.0"
             },
-            "time": "2026-12-08T09:49:13+00:00"
+            "time": "2026-12-09T09:55:57+00:00"
         },
         {
             "name": "qase/qase-api-client",
