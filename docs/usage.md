@@ -17,6 +17,7 @@ This guide covers the fluent API and the static facade for using the Qase Pest R
   - [qase()->step()](#qase-step)
 - [Static Facade](#static-facade)
 - [Examples](#examples)
+- [Groups and incomplete tests](#groups-and-incomplete-tests)
 - [Configuration](#configuration)
 - [Running Tests](#running-tests)
 
@@ -317,6 +318,24 @@ describe('Authentication', function () {
         });
     });
 });
+```
+
+## Groups and incomplete tests
+
+Two options, both off by default, change how Pest's own metadata is reported (see the
+[configuration reference](https://github.com/qase-tms/qase-php-commons/blob/main/README.md#framework-options)):
+
+- `framework.tagsFromGroups` (`QASE_FRAMEWORK_TAGS_FROM_GROUPS=true`): the groups from `->group()` and
+  `uses()->group()` are sent as Qase tags, merged with `qase()->tag()` without duplicates;
+- `framework.incompleteAsSkipped` (`QASE_FRAMEWORK_INCOMPLETE_AS_SKIPPED=true`): a test declared without a body, such as
+  `it('exports to CSV');`, is reported as `skipped` instead of `failed`. A `->todo()` test is `skipped` either way.
+
+```php
+uses()->group('api');
+
+it('reports health', function () {
+    expect(true)->toBeTrue();
+})->group('smoke'); // tags: smoke, api
 ```
 
 ## Configuration
